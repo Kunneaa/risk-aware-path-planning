@@ -1,18 +1,21 @@
-# How driving risk changes a route
+# Risk-Aware Path Planning
 
-A notebook study of path planning in simulated traffic. The same road can lead to different routes depending on how nearby vehicles are expected to move. This project connects two behavior models to a grid of traversal costs, then uses A* to search that grid.
+**Machine learning · Algorithms** · [DevVault checks](.devvault.toml) · [Original project guide](REFERENCE.md)
 
-**Start with the [single-scenario walkthrough](05_planner_astar.ipynb)** to follow one planning decision. The [validation notebook](07_model_validation_report.ipynb) evaluates the prediction models separately.
+Connect predicted vehicle behavior to a cost map and path search in simulation.
 
-| Question | Where to look |
-| --- | --- |
-| Which signals describe a driving situation? | [Feature definitions](FEATURE_EXPLANATION.md) and [preprocessing](00_data_standardization_feature_engineering.ipynb) |
-| How are cut-ins and vehicle behavior predicted? | [Model training](01_ml_train.ipynb) and [risk calculation](02_risk_model.ipynb) |
-| Which moves are ruled out or made more expensive? | [Hard constraints](03_rules.ipynb) and [cost map](04_costmap.ipynb) |
-| How does the planner choose a route? | [A* example](05_planner_astar.ipynb), [batch visualization](06_demo_grid_visualization.ipynb) and [shared implementation](planner_utils.py) |
+## How it works
 
-## Reproduce the study
+The [planner](planner_utils.py) validates sensor inputs and uses an eight-neighbor search without diagonal corner cutting. A disconnected route returns a braking request. The [tests](tests/) compare results on 100 seeded grids with a separate shortest-path implementation.
 
-Follow the [notebook guide](NOTEBOOK_GUIDE.md) in order from 00 through 07. The first notebook prepares a fixed split. Training creates the two model files used in later steps. The [planning guide](PATH_PLANNING_DETAILED_GUIDE.md) explains how the rules and costs interact.
+## Verify locally
 
-Model validation here describes the simulated dataset. Real-world driving safety would require separate evaluation.
+Coverage applies to the planner module. Notebook training and real-world driving validation are outside these checks.
+
+```sh
+uv run --no-project -p3.12 --with pytest-cov --with numpy python -m pytest -q --cov=planner_utils --cov-fail-under=100
+```
+
+## Notebook guide
+
+Read the [walkthrough](NOTEBOOK_GUIDE.md) before running notebooks in sequence. The [scenario example](05_planner_astar.ipynb) and [validation report](07_model_validation_report.ipynb) serve distinct purposes.

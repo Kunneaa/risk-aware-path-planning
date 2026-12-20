@@ -1,0 +1,11 @@
+standard = "2.0"
+project = "risk-aware-path-planning"
+profile = "Data Science & AI"
+domain = "ml"
+vault = "~/Kunne/Portfolio/_review/risk-aware-path-planning"
+coverage_floor = 100
+private_paths = ["*.csv", "*.pkl", "*.joblib"]
+deny_paths = [".env", "**/*.pem", "**/*.key", "**/config.env"]
+gate = [
+  "uv run --no-project -p3.12 --with pytest-cov --with numpy python -m pytest -q --cov=planner_utils --cov-fail-under=100"
+]

@@ -1,4 +1,6 @@
 import heapq
+import math
+from numbers import Integral
 import numpy as np
 
 INF = 1e9
@@ -101,6 +103,19 @@ def compute_dynamic_start_goal(row, grid_h: int, grid_w: int):
 
 
 def build_physical_cost_map(row, p_cutin_ml: float, grid_h: int = 80, grid_w: int = 120):
+    if not all(isinstance(x, Integral) and not isinstance(x, bool) for x in (grid_h, grid_w)):
+        raise ValueError("Grid dimensions must be integers")
+    if grid_h < 17 or grid_w < 21:
+        raise ValueError("Road simulation requires at least 17 rows and 21 columns")
+    if not 0 <= p_cutin_ml <= 1:
+        raise ValueError("Cut-in probability must be in [0, 1]")
+    for key in ("lane_offset_m", "road_curvature_1pm", "road_width_m", "visibility_range_m",
+                "obstacle_distance_m", "traffic_density_veh_per_km", "relative_speed_mps",
+                "num_obstacles", "ego_speed_mps", "speed_limit_kmh"):
+        if not math.isfinite(float(row[key])):
+            raise ValueError(f"Non-finite sensor value for {key}")
+    if float(row["road_width_m"]) <= 0:
+        raise ValueError("Road width must be positive")
     start, goal = compute_dynamic_start_goal(row, grid_h, grid_w)
     pol = behavior_policy(str(row["behavior_label"]), start, grid_w)
     pol["goal"] = goal
@@ -133,7 +148,7 @@ def build_physical_cost_map(row, p_cutin_ml: float, grid_h: int = 80, grid_w: in
     rule_cost += (excess**2) * 18.0
     rule_cost[off_center > (half_width_cells + 8.0)] = INF
     rule_cost[:6, :] = INF
-    rule_cost[74:, :] = INF
+    rule_cost[-6:, :] = INF
 
     distance_cost = np.sqrt((Y - goal[0]) ** 2 + (X - goal[1]) ** 2)
     lane_pref_cost = np.abs(Y - goal[0])
@@ -208,11 +223,32 @@ def build_physical_cost_map(row, p_cutin_ml: float, grid_h: int = 80, grid_w: in
 
 
 def heuristic(a, b):
-    return abs(a[0] - b[0]) + abs(a[1] - b[1])
+    """Octile distance is a lower bound for the eight-connected grid."""
+    dy, dx = abs(a[0] - b[0]), abs(a[1] - b[1])
+    return max(dx, dy) + (math.sqrt(2) - 1) * min(dx, dy)
 
 
 def astar(cost_map, start, goal):
+    """Minimize travel distance plus 1% of each entered cell's nonnegative cost."""
+    cost_map = np.asarray(cost_map, dtype=float)
+    if cost_map.ndim != 2 or not cost_map.size or np.isnan(cost_map).any() or (cost_map < 0).any():
+        raise ValueError("Expected a nonempty 2D grid of nonnegative costs")
     H, W = cost_map.shape
+
+    def check(point):
+        try:
+            y, x = point
+        except (TypeError, ValueError) as exc:
+            raise ValueError("Expected (row, column)") from exc
+        if not all(isinstance(i, Integral) and not isinstance(i, bool) for i in (x, y)):
+            raise ValueError("Grid coordinates must be integers")
+        if not (0 <= y < H and 0 <= x < W):
+            raise ValueError("Grid coordinate out of range")
+        return int(y), int(x)
+
+    start, goal = check(start), check(goal)
+    if cost_map[start] >= INF or cost_map[goal] >= INF:
+        return None, np.inf
     moves = [(-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (-1, 1), (1, -1), (1, 1)]
     pq = [(heuristic(start, goal), 0.0, start)]
     parent = {start: None}
@@ -220,6 +256,8 @@ def astar(cost_map, start, goal):
 
     while pq:
         _, g, cur = heapq.heappop(pq)
+        if g > g_score[cur]:
+            continue
         if cur == goal:
             path = []
             node = cur
@@ -234,7 +272,9 @@ def astar(cost_map, start, goal):
                 continue
             if cost_map[ny, nx] >= INF:
                 continue
-            ng = g + np.hypot(dy, dx) + cost_map[ny, nx] * 0.01
+            if dy and dx and (cost_map[ny, cur[1]] >= INF or cost_map[cur[0], nx] >= INF):
+                continue
+            ng = g + math.hypot(dy, dx) + cost_map[ny, nx] * 0.01
             nxt = (ny, nx)
             if nxt not in g_score or ng < g_score[nxt]:
                 g_score[nxt] = ng
@@ -248,7 +288,7 @@ def plan_path_with_fallback(row, p_cutin_ml: float, grid_h: int = 80, grid_w: in
     """FSM planner.
 
     - stop: brake command, skip A* (hold at start)
-    - other behaviors: run A* and optional relaxed retry
+    - other behaviors: plan once or request braking when no path exists
     """
     total_cost, meta = build_physical_cost_map(row, p_cutin_ml, grid_h=grid_h, grid_w=grid_w)
     label = str(row.get("behavior_label", ""))
@@ -266,15 +306,8 @@ def plan_path_with_fallback(row, p_cutin_ml: float, grid_h: int = 80, grid_w: in
         meta["relaxed_planning"] = False
         return path, score, total_cost, meta, False
 
-    relaxed = np.where(total_cost >= INF, total_cost, total_cost * 0.8)
-    path2, score2 = astar(relaxed, meta["start"], meta["goal"])
-    if path2 is not None:
-        meta = dict(meta)
-        meta["fsm_command"] = "plan"
-        meta["relaxed_planning"] = True
-        return path2, score2, relaxed, meta, True
-
+    # Scaling finite weights cannot reconnect a disconnected grid.
     meta = dict(meta)
-    meta["fsm_command"] = "plan"
+    meta["fsm_command"] = "brake"
     meta["relaxed_planning"] = False
-    return path, score, total_cost, meta, False
+    return None, np.inf, total_cost, meta, False

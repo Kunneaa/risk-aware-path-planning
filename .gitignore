@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.pkl
+*.joblib
+*.py[cod]
+
+# Local builds and test output
+.coverage
+.coverage.*
+coverage/
+.env
+*.env
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
