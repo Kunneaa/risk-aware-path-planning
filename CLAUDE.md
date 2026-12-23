@@ -2,7 +2,7 @@
 
 Bài mô phỏng: nối hai mô hình dự đoán hành vi xe với bản đồ chi phí, rồi tìm đường bằng A* trên lưới. Không có kiểm chứng an toàn cho xe thật.
 
-- Chuẩn: **DevVault 2.0** (`.devvault.toml` `standard = "2.0"`: profile, gate + `coverage_floor`; `AGENTS.md` là symlink tới file này, track trong git) · Profile: **Data Science & AI** · Chuẩn chung: vault `~/Documents/DevVault/10-Standards/` (Coding Rules, Project Structure, Profile - Data Science & AI)
+- Chuẩn: **DevVault 2.0** (`.devvault.toml` `standard = "2.0"`: profile, gate + `coverage_floor`; `AGENTS.md` là symlink tới file này, track trong git) · Profile: **Data Science & AI** · Chuẩn chung: vault `~/Documents/DevVault/10-Standards/` (Coding Rules, Project Structure, Profiles/Profile - Data Science & AI)
 - Ghi chú dự án: vault `~/Documents/DevVault/20-Projects/risk-aware-path-planning/` — đọc `risk-aware-path-planning — MOC.md` trước khi làm
 
 ## Cấu trúc
@@ -23,7 +23,7 @@ uv run --no-project -p3.12 --with pytest-cov --with numpy python -m pytest -q --
 - Repo CÔNG KHAI: không đưa đường dẫn máy, tên thật, email hay secret vào file nào.
 - `private_paths` (`*.pkl`, `*.joblib`): không gửi ra ngoài Claude, không chép nội dung vào log, commit hay vault. Bốn csv ở gốc repo là dữ liệu công khai; csv mới có dữ liệu riêng thì khai thêm vào `private_paths`.
 - Test phải chạy được khi không có csv, pkl hay mạng.
-- Planner nhận hành vi DỰ ĐOÁN từ `behavior_model.pkl`; nhãn thật `behavior_label` chỉ để đánh giá, ghi báo cáo và tiêu đề ảnh.
+- Planner nhận hành vi DỰ ĐOÁN từ `behavior_model.pkl` (gán vào `row_plan['behavior_label']`). Nhãn thật `behavior_label` dùng để chia tập, sinh `cutin_label`, huấn luyện, đánh giá, ghi báo cáo, tiêu đề và tên ảnh; không nằm trong đặc trưng và không đưa vào planner.
 - Đổi `planner_utils.py` → chạy lại notebook 02 đến 06 (đều import file này). Notebook 06 xoá rồi dựng lại `demo_grids_full_test/`.
 - Chỉ sửa đúng phạm vi yêu cầu; việc khác thấy được → ghi vào mục Tồn đọng của MOC.
 - Vòng đời, đường S/M/L/H, định tuyến skill: `~/Documents/DevVault/10-Standards/Project Lifecycle.md`.
