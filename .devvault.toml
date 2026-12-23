@@ -4,7 +4,7 @@ profile = "Data Science & AI"
 domain = "ml"
 vault = "~/Documents/DevVault/20-Projects/risk-aware-path-planning"
 coverage_floor = 100
-private_paths = ["*.csv", "*.pkl", "*.joblib"]
+private_paths = ["*.pkl", "*.joblib"]
 deny_paths = [".env", "**/*.pem", "**/*.key", "**/config.env"]
 gate = [
   "uv run --no-project -p3.12 --with pytest-cov --with numpy python -m pytest -q --cov=planner_utils --cov-fail-under=100"
