@@ -1,0 +1,46 @@
+rủi ro clear/dry, tầm nhìn 60 m: nền 0.29, cắt làn 0.2 → 0.14241389, cắt làn 0.8 → 0.50115399
+rủi ro clear/dry, tầm nhìn 250 m: nền 0.15, cắt làn 0.2 → 0.066944482, cắt làn 0.8 → 0.30267308
+rủi ro night/wet, tầm nhìn 60 m: nền 0.44, cắt làn 0.2 → 0.24210707, cắt làn 0.8 → 0.6589993
+rủi ro night/wet, tầm nhìn 250 m: nền 0.3, cắt làn 0.2 → 0.14838834, cắt làn 0.8 → 0.51317249
+rủi ro rain/icy, tầm nhìn 60 m: nền 0.59, cắt làn 0.2 → 0.36911051, cắt làn 0.8 → 0.77970797
+rủi ro rain/icy, tầm nhìn 250 m: nền 0.45, cắt làn 0.2 → 0.24961425, cắt làn 0.8 → 0.66803905
+rủi ro fog/dry, tầm nhìn 60 m: nền 0.45, cắt làn 0.2 → 0.24961425, cắt làn 0.8 → 0.66803905
+rủi ro fog/dry, tầm nhìn 250 m: nền 0.31, cắt làn 0.2 → 0.15444968, cắt làn 0.8 → 0.52494944
+rủi ro snow/gravel, tầm nhìn 60 m: nền 0.34, cắt làn 0.2 → 0.17317446, cắt làn 0.8 → 0.55890168
+rủi ro snow/gravel, tầm nhìn 250 m: nền 0.2, cắt làn 0.2 → 0.092264435, cắt làn 0.8 → 0.38076691
+luật cứng với {'ego_speed_mps': 18.05}: vi phạm False
+luật cứng với {'ego_speed_mps': 18.06}: vi phạm True
+luật cứng với {'obstacle_distance_m': 7.9, 'relative_speed_mps': 2.1}: vi phạm True
+luật cứng với {'obstacle_distance_m': 8.1, 'relative_speed_mps': 2.1}: vi phạm False
+luật cứng với {'obstacle_distance_m': 7.9, 'relative_speed_mps': 1.9}: vi phạm False
+luật cứng với {'lane_offset_m': 2.69}: vi phạm False
+luật cứng với {'lane_offset_m': -2.71}: vi phạm True
+theo xe trước: plan, rủi ro 0.36120353, chặn 723/2400 ô, tổng chi phí 379966.42, mép đường 14.2812–33.4812, điểm 115.37475, đường 41 ô 21,10 12,19 12,40 22,50
+nhường đường: plan, rủi ro 0.36120353, chặn 723/2400 ô, tổng chi phí 731487.5, mép đường 14.2812–33.4812, điểm 131.75948, đường 46 ô 21,10 16,10 11,15 11,32 12,33 12,40 22,50
+dừng: brake, rủi ro 0.36120353, chặn 723/2400 ô, tổng chi phí 727742.86, mép đường 14.2812–33.4812, điểm 0, đường 1 ô 21,10
+đổi làn, đường rộng: plan, rủi ro 0.36120353, chặn 720/2400 ô, tổng chi phí 260500.83, mép đường 9.4812–38.2812, điểm 99.402389, đường 41 ô 21,10 7,24 7,39 8,40 8,46 12,50
+vượt, đường hẹp, vắng: plan, rủi ro 0.36120353, chặn 1078/2400 ô, tổng chi phí 520460.87, mép đường 20.8812–26.8812, điểm 96.379367, đường 41 ô 21,10 20,11 20,47 17,50
+nhãn lạ, xe trước đi nhanh hơn: plan, rủi ro 0.36120353, chặn 723/2400 ô, tổng chi phí 326957.05, mép đường 14.2812–33.4812, điểm 103.87003, đường 41 ô 21,10 12,19 12,40 22,50
+đường đông, áp sát nhanh: plan, rủi ro 0.36120353, chặn 723/2400 ô, tổng chi phí 336133.67, mép đường 14.2812–33.4812, điểm 89.548646, đường 41 ô 21,10 21,13 13,21 13,37 22,46 22,50
+lệch trái, cua gắt sang phải: plan, rủi ro 0.36120353, chặn 851/2400 ô, tổng chi phí 387991.68, mép đường 19.4–38.6, điểm 82.616225, đường 41 ô 15,10 27,22 27,24 28,25 28,27 29,28 29,50
+lệch phải, cua gắt sang trái: plan, rủi ro 0.36120353, chặn 851/2400 ô, tổng chi phí 380864.63, mép đường 0.4–19.6, điểm 80.229369, đường 41 ô 24,10 12,22 12,24 11,25 11,27 10,28 10,50
+cua gắt sang trái, đổi làn: plan, rủi ro 0.36120353, chặn 913/2400 ô, tổng chi phí 370110.75, mép đường 0–16.6, điểm 96.716345, đường 41 ô 21,10 9,22 9,24 8,25 8,27 7,28 7,29 6,30 6,48 8,50
+cua gắt sang trái, vượt: plan, rủi ro 0.36120353, chặn 913/2400 ô, tổng chi phí 333836.67, mép đường 0–16.6, điểm 91.266127, đường 41 ô 21,10 9,22 9,24 8,25 8,27 7,28 7,29 6,30 6,48 8,50
+quá tốc độ: plan, rủi ro 0.36120353, chặn 778/2400 ô, tổng chi phí 759311.98, mép đường 14.2812–33.4812, điểm 121.94201, đường 45 ô 21,10 17,10 11,16 11,37 12,38 12,40 22,50
+lệch hẳn sang phải: plan, rủi ro 0.36120353, chặn 1287/2400 ô, tổng chi phí 351096.02, mép đường 24.2812–39, điểm 125.78121, đường 41 ô 31,10 22,19 22,41 31,50
+lệch hẳn sang trái: plan, rủi ro 0.36120353, chặn 1204/2400 ô, tổng chi phí 353944.23, mép đường 1.2812–20.4812, điểm 125.34322, đường 41 ô 8,10 18,20 18,41 9,50
+vật cản sát xe: brake, rủi ro 0.36120353, chặn 775/2400 ô, tổng chi phí 313366.89, mép đường 13.2812–32.4812, điểm inf, đường không có
+vật cản ở mép lưới: plan, rủi ro 0.36120353, chặn 723/2400 ô, tổng chi phí 281452.58, mép đường 14.2812–33.4812, điểm 64.555755, đường 41 ô 21,10 22,11 22,50
+theo xe trước, lưới mặc định: plan, rủi ro 0.36120353, chặn 5382/9600 ô, tổng chi phí 1282079.9, mép đường 45.4–64.6, điểm 226.92792, đường 101 ô 41,10 51,20 51,28 52,29 52,50 53,51 53,110
+cảnh ngẫu nhiên 1: plan, rủi ro 0.57220501, chặn 723/2400 ô, tổng chi phí 443081.76, mép đường 0.76218709–24.456354, điểm 146.89431, đường 41 ô 18,10 29,21 29,35 14,50
+cảnh ngẫu nhiên 2: plan, rủi ro 0.6420455, chặn 720/2400 ô, tổng chi phí 331597.47, mép đường 13.081038–34.670395, điểm 87.309114, đường 41 ô 21,10 11,20 11,49 12,50
+cảnh ngẫu nhiên 3: plan, rủi ro 0.86280106, chặn 721/2400 ô, tổng chi phí 1175597.4, mép đường 14.098937–32.036349, điểm 191.53635, đường 46 ô 18,10 20,8 21,8 29,16 29,41 21,49 21,50
+cảnh ngẫu nhiên 4: brake, rủi ro 0.62861605, chặn 779/2400 ô, tổng chi phí 785474.26, mép đường 14.714228–31.123675, điểm inf, đường không có
+cảnh ngẫu nhiên 5: plan, rủi ro 0.25099743, chặn 863/2400 ô, tổng chi phí 843495.31, mép đường 21.742781–39, điểm 105.80623, đường 42 ô 19,10 18,10 11,17 11,29 12,30 12,37 18,43 18,50
+cảnh ngẫu nhiên 6: plan, rủi ro 0.64812025, chặn 821/2400 ô, tổng chi phí 1595218.3, mép đường 0–19.244799, điểm 305.33934, đường 56 ô 18,10 21,13 26,13 29,16 29,38 28,39 28,41 14,55 9,50
+lưới ngẫu nhiên 1: điểm inf, đường không có
+lưới ngẫu nhiên 2: điểm 20.564384, đường 14 ô 0,0 0,2 1,3 2,3 4,5 6,5 6,9 7,9
+lưới ngẫu nhiên 3: điểm inf, đường không có
+lưới ngẫu nhiên 4: điểm 23.215105, đường 15 ô 0,0 1,0 2,1 3,1 4,2 4,4 5,4 5,7 7,7 7,9
+lưới ngẫu nhiên 5: điểm 25.301149, đường 14 ô 0,0 0,1 1,2 4,2 4,3 5,4 4,5 4,7 6,9 7,9
+lưới ngẫu nhiên 6: điểm 23.990083, đường 14 ô 0,0 1,1 1,2 5,2 5,3 6,4 6,5 7,6 7,9
